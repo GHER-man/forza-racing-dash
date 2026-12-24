@@ -1479,7 +1479,7 @@
     frameDt = dt;
 
     // 启动自检: 指针扫过满量程再回零
-    S.boot = bootStep(dt);
+    S.boot = S.previewMode ? null : bootStep(dt);   // 预览模式用于截图展示, 不播指针自检
     updateGear(dt);                 // 档位滚轮动画
 
     // 平滑
