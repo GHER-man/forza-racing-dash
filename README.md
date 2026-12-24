@@ -9,6 +9,16 @@
 
 **支持游戏**（自动识别）：Forza Motorsport (2023)、Forza Horizon 4 / 5、Forza Motorsport 7。
 
+## 界面预览
+
+| 赛车仪表（三圆表） | 电脑状态（未开游戏时） |
+|---|---|
+| ![赛车仪表盘](docs/screenshots/dashboard.png) | ![电脑状态监控](docs/screenshots/pc-status.png) |
+
+| 赛后报告 · 12 通道曲线堆叠 | 赛后报告 · 两圈对比与悬停读数 |
+|---|---|
+| ![12 通道遥测报告](docs/screenshots/report-channels.png) | ![两圈对比](docs/screenshots/report-compare.png) |
+
 ## 快速开始
 
 不想自己编译的话，直接从 [**Releases**](https://github.com/GHER-man/forza-racing-dash/releases) 下载：
