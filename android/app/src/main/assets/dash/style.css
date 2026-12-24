@@ -1,0 +1,171 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 400; font-style: normal; font-display: block;
+  src: url("fonts/barlow-condensed-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 500; font-style: normal; font-display: block;
+  src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600; font-style: normal; font-display: block;
+  src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700; font-style: normal; font-display: block;
+  src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+}
+/* 数字专用: 方块感粗体, 笔画等粗(参考 F1 转播数字样式) */
+@font-face {
+  font-family: "Chakra Petch";
+  font-weight: 700; font-style: normal; font-display: block;
+  src: url("fonts/chakra-petch-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --ink: #f4f4f2;        /* 主读数 */
+  --ink-2: #a8a8a4;      /* 次级标签 */
+  --ink-3: #5c5c59;      /* 刻度/分隔线 */
+  --hair: #242423;       /* 细线 */
+  --rule: #3a3a38;
+  --red: #d5001c;        /* 保时捷红: 红线区/指针尾 */
+  --amber: #f0a020;      /* 提示 */
+  --green: #3fae5a;      /* 正常 */
+  --bg: #000;
+  --font: "Barlow Condensed", "DIN Condensed", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font);
+  overflow: hidden; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none;
+  touch-action: none;
+}
+
+#stage {
+  /* 用显式四边定位而非 inset 简写: Chrome 83 (旧版 WebView) 不支持 inset */
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block; background: #000;
+}
+
+/* ───────── 引导层 ───────── */
+.veil {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20;
+  display: grid; place-items: center;
+  background: #000;
+  opacity: 1;
+  transition: opacity .45s ease, visibility .45s;
+}
+.veil.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.veil-inner {
+  width: min(86vw, 520px);
+  text-align: center;
+  padding: 0 8px;
+}
+.veil-mark {
+  width: 54px; height: 54px; color: var(--ink-2);
+  margin-bottom: 22px;
+  animation: sweep 2.4s cubic-bezier(.5,0,.5,1) infinite;
+}
+@keyframes sweep { 0% { transform: rotate(-12deg); opacity:.55 } 50% { transform: rotate(12deg); opacity:1 } 100% { transform: rotate(-12deg); opacity:.55 } }
+
+.veil-title {
+  font-size: 27px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink);
+}
+.veil-sub {
+  margin-top: 9px; font-size: 17px; font-weight: 400;
+  letter-spacing: .06em; color: var(--ink-2);
+}
+.veil-steps {
+  margin-top: 26px; display: grid; gap: 9px;
+  text-align: left;
+  border-top: 1px solid var(--hair); padding-top: 20px;
+}
+.veil-steps:empty { display: none; }
+.vstep {
+  display: grid; grid-template-columns: 22px 1fr; align-items: baseline;
+  font-size: 16px; letter-spacing: .04em; color: var(--ink-2);
+}
+.vstep b {
+  font-weight: 600; color: var(--ink-3); font-size: 14px;
+  letter-spacing: .1em;
+}
+.vstep.done { color: var(--ink); }
+.vstep.done b { color: var(--green); }
+.vstep.fail b { color: var(--red); }
+.vstep code {
+  font-family: var(--font); font-weight: 600; color: var(--ink);
+  letter-spacing: .05em;
+}
+
+/* ───────── 设置面板 ───────── */
+.sheet {
+  position: fixed; z-index: 30; right: 0; top: 0; bottom: 0;
+  width: min(92vw, 380px);
+  background: #0b0b0b;
+  border-left: 1px solid var(--hair);
+  display: flex; flex-direction: column;
+  transform: translateX(0);
+  animation: slideIn .28s cubic-bezier(.2,.7,.2,1);
+}
+.sheet[hidden] { display: none; }
+@keyframes slideIn { from { transform: translateX(100%) } to { transform: none } }
+
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid var(--hair);
+}
+.sheet-title {
+  font-size: 21px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.sheet-x {
+  width: 40px; height: 40px; padding: 0; border: 0; background: none;
+  color: var(--ink-2); cursor: pointer;
+}
+.sheet-x svg { width: 24px; height: 24px; display: block; margin: 0 auto; }
+.sheet-x:active { color: var(--ink); }
+
+.sheet-body { padding: 8px 20px 24px; overflow-y: auto; }
+
+.row {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 14px; min-height: 58px;
+  border-bottom: 1px solid #161616;
+}
+.row label { font-size: 17px; letter-spacing: .05em; color: var(--ink-2); }
+.row.note {
+  display: block; border: 0; padding-top: 16px;
+  font-size: 14.5px; line-height: 1.55; color: var(--ink-3);
+  letter-spacing: .03em;
+}
+
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.seg button {
+  min-width: 62px; height: 38px; padding: 0 12px;
+  border: 0; background: transparent; color: var(--ink-2);
+  font-family: var(--font); font-size: 17px; font-weight: 500; letter-spacing: .06em;
+  cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button.on { background: var(--ink); color: #000; }
+
+.row input {
+  width: 148px; height: 38px; padding: 0 11px;
+  background: #000; color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 3px;
+  font-family: var(--font); font-size: 18px; font-weight: 500;
+  letter-spacing: .05em; text-align: right; outline: none;
+}
+.row input:focus { border-color: var(--ink-2); }

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  应用图标前景(重新设计): 粗红渐变弧 + 锥形指针
+  与 App 内界面同一套设计语言: 指针扫过的部分由暗红渐变到亮红。
+  坐标约定: 圆心 (54,54), 角度 0° 在正上方, 顺时针为正。
+    x = 54 + r·sinθ    y = 54 − r·cosθ
+  内容都落在 adaptive icon 的安全区(中心 72dp)内。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 底部装饰弧(指针盲区): 100° → 128°, r=28 -->
+    <path
+        android:strokeColor="#2C2C2A"
+        android:strokeWidth="4"
+        android:strokeLineCap="butt"
+        android:fillColor="#00000000"
+        android:pathData="M81.58,58.87 A28,28 0 0,1 76.06,71.25" />
+    <path
+        android:strokeColor="#2C2C2A"
+        android:strokeWidth="4"
+        android:strokeLineCap="butt"
+        android:fillColor="#00000000"
+        android:pathData="M31.94,71.25 A28,28 0 0,1 26.42,58.87" />
+
+    <!-- 红弧渐变: 分三段由暗到亮, 模拟锥形渐变(vector 不支持弧向渐变) -->
+    <!-- 段1: -128° → -72°  暗红 -->
+    <path
+        android:strokeColor="#5A0010"
+        android:strokeWidth="9"
+        android:strokeLineCap="butt"
+        android:fillColor="#00000000"
+        android:pathData="M31.94,71.25 A28,28 0 0,1 27.37,45.35" />
+    <!-- 段2: -72° → -16°  中红 -->
+    <path
+        android:strokeColor="#9A0018"
+        android:strokeWidth="9"
+        android:strokeLineCap="butt"
+        android:fillColor="#00000000"
+        android:pathData="M27.37,45.35 A28,28 0 0,1 46.28,27.09" />
+    <!-- 段3: -16° → +40°  亮红(指针所在位置) -->
+    <path
+        android:strokeColor="#D5001C"
+        android:strokeWidth="9"
+        android:strokeLineCap="butt"
+        android:fillColor="#00000000"
+        android:pathData="M46.28,27.09 A28,28 0 0,1 72.00,32.55" />
+
+    <!-- 指针: 指向 40°, 根部宽 5.2 尖端收细的锥形 -->
+    <path
+        android:fillColor="#F4F4F2"
+        android:pathData="M70.07,34.85 L51.49,61.03 L47.51,57.69 Z" />
+
+    <!-- 轴盖 -->
+    <path
+        android:fillColor="#161616"
+        android:strokeColor="#6A6A66"
+        android:strokeWidth="1.4"
+        android:pathData="M54,48.2 A5.8,5.8 0 1,1 53.99,48.2" />
+    <path
+        android:fillColor="#B4B4B0"
+        android:pathData="M54,51.6 A2.4,2.4 0 1,1 53.99,51.6" />
+</vector>

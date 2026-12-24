@@ -1,0 +1,21 @@
+# 工作区元数据与打包产物
+.workbuddy/
+*.zip
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore.properties
+android/keystore/
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+
+# 网关运行产物
+pc-gateway/reports/
+pc-gateway/*.log
